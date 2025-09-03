@@ -9,11 +9,9 @@ server:
       charset: utf-8
       enabled: true
       force: true
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
 spring:
+  application:
+    name: service-provider
   sql:
     init:
       mode: always
@@ -36,3 +34,10 @@ spring:
       ddl-auto: none
     show-sql: true
     generate-ddl: false
+eureka:
+  instance:
+    #    hostname: service-provider
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

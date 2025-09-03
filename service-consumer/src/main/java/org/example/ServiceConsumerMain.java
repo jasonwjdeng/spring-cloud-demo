@@ -3,7 +3,9 @@ package org.example;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient;
@@ -14,8 +16,15 @@ import org.springframework.web.client.RestClient;
 public class ServiceConsumerMain {
 
   @Bean
-  public RestClient restClient() {
-    return RestClient.create();
+  @LoadBalanced
+  public RestClient.Builder loadBalancedRestClientBuilder() {
+    return RestClient.builder();
+  }
+
+  @Primary
+  @Bean
+  public RestClient.Builder restClientBuilder() {
+    return RestClient.builder();
   }
 
   @GetMapping("/")
