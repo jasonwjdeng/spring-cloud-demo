@@ -1,0 +1,12 @@
+graph TD
+    subgraph Spring Cloud Demo
+        EurekaServer[Eureka Server/eureka-server]
+        ServiceProvider[Service Provider/service-provider]
+        ServiceConsumer[Service Consumer/service-consumer]
+    end
+
+    EurekaServer -->|Service Registration| ServiceProvider
+    EurekaServer -->|Service Registration| ServiceConsumer
+    ServiceConsumer -->|Service Discovery & Invocation| ServiceProvider
+    EurekaServer -->|Heartbeat Monitoring| ServiceProvider
+    EurekaServer -->|Heartbeat Monitoring| ServiceConsumer

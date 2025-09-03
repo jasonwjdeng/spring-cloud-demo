@@ -1,0 +1,35 @@
+logging:
+  level:
+    root: debug
+server:
+  port: 8761
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+#---
+#spring:
+#  profile: peer1
+#eureka:
+#  instance:
+#    hostname: eureka-server-peer1
+#  client:
+#    register-with-eureka: false
+#    fetch-registry: false
+#    service-url:
+#      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+#---
+#spring:
+#  profile: peer2
+#eureka:
+#  instance:
+#    hostname: eureka-server-peer2
+#  client:
+#    register-with-eureka: false
+#    fetch-registry: false
+#    service-url:
+#      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/

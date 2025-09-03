@@ -1,0 +1,14 @@
+logging:
+  level:
+    root: info
+server:
+  port: 8082
+  servlet:
+    encoding:
+      charset: utf-8
+      enabled: true
+      force: true
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
